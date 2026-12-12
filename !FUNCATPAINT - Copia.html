@@ -1,0 +1,74 @@
+<!FUNCATPAINT html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <title>catpaint</title>
+        <script>
+            window.onload = function() {
+                document.getElementById("hello").addEventListener("click", function() {
+                    alert("Bem-vindo à catpaint!");
+                }, false);
+            };
+        </script>
+    </head>
+    <body>
+        <noscript>Seu navegador não suporta JavaScript ou ele está desabilitado.</noscript>
+        <button id="hello">Dizer "Olá"</button>
+    </body>
+</html>                                                                                                                                                                                                                                                                                                                       <html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Paint</title>
+  <style>
+    body { background: #181818; color: #eee; font-family: monospace; text-align: center; }
+    canvas { background: #fff; border: 2px solid #888; cursor: crosshair; }
+    button, input { margin: 6px; padding: 6px 10px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <input type="color" id="cor" value="#000000">
+  <button onclick="ctx.clearRect(0,0,tela.width,tela.height)">Limpar</button><br>
+  <canvas id="tela" width="500" height="350"></canvas>
+
+  <script>
+    const tela = document.getElementById("tela");
+    const ctx = tela.getContext("2d");
+    const cor = document.getElementById("cor");
+    let desenhando = false;
+
+    tela.onmousedown = () => desenhando = true;
+    window.onmouseup = () => { desenhando = false; ctx.beginPath(); };
+
+    tela.onmousemove = (e) => {
+      if (!desenhando) return;
+      const r = tela.getBoundingClientRect();
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = cor.value;
+      ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+    };
+  </script>
+</body>
+</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         <style>
+  body { background: #87ceeb; color: #333; }
+</style>                                                                                                                                                                                                                                                                                                                      <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Gato digitando">                                                                                                                                                                                                                                         <button id="btnBaixar">Baixar Desenho</button>                                                                                                                                                                                                                                                                                const btnBaixar = document.getElementById('btnBaixar');
+const canvas = document.getElementById('meuCanvas'); // Verifique se o ID do seu canvas é esse
+
+btnBaixar.addEventListener('click', () => {
+    // Cria um link temporário na memória
+    const link = document.createElement('a');
+    
+    // Define o nome do arquivo que será baixado
+    link.download = 'meu-desenho.png';
+    
+    // Converte o conteúdo do canvas em uma imagem PNG
+    link.href = canvas.toDataURL('image/png');
+    
+    // Simula o clique para iniciar o download
+    link.click();
+});
+
+                                                                                                                                                                                                                                                                                                                                                                                                       
